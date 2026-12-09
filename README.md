@@ -184,6 +184,9 @@ Skratky fungujú, keď je načítané video a kurzor nie je v políčku na odkaz
 | Zdroj | id | Príklad odkazu |
 |---|---|---|
 | Přehraj.to | `prehrajto` | https://prehrajto.cz/iseleve-05-cztitulky/649f554d8bd7c |
+| Bombuj | `bombuj` | https://serialy.bombuj.si/serial/dexter-vzkriseni-2025-2x6 |
+
+Bombuj je len rozcestník – samotné video je na externých hostingoch. Appka skúsi všetky podporované (Streamtape, VOE) naraz a každý nájdený ponúkne v zozname **kvalita** (napr. „Streamtape“, „VOE 720p“). Keď jeden nejde, prepni na druhý. Filemoon a prehrávače len pre VIP sa nepoužívajú.
 
 ---
 
@@ -220,6 +223,7 @@ videos-play/
 ├── sources/             zdroje videí
 │   ├── base.py          spoločné triedy (Source, Video, Stream, Subtitle)
 │   ├── prehrajto.py     zdroj Přehraj.to
+│   ├── bombuj.py        zdroj Bombuj (hostingy Streamtape, VOE)
 │   └── __init__.py      zoznam registrovaných zdrojov
 ├── static/              webové rozhranie (index.html, app.js, style.css)
 └── .run/                PID a log bežiaceho servera (vzniká automaticky)

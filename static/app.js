@@ -28,6 +28,7 @@
     try {
       const host = new URL(url).hostname;
       if (/(^|\.)prehraj(to\.cz|\.to)$/.test(host)) return 'prehrajto';
+      if (/(^|\.)bombuj\.(si|sk|tv)$/.test(host)) return 'bombuj';
     } catch {}
     return null;
   };

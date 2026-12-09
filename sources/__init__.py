@@ -1,7 +1,8 @@
 from .base import Source, SourceError, Video
+from .bombuj import Bombuj
 from .prehrajto import PrehrajTo
 
-SOURCES: dict[str, Source] = {s.id: s for s in (PrehrajTo(),)}
+SOURCES: dict[str, Source] = {s.id: s for s in (PrehrajTo(), Bombuj())}
 
 
 def get_source(source_id: str) -> Source:
