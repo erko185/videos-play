@@ -1,0 +1,92 @@
+:root {
+  --bg: #0f1115;
+  --panel: #181b22;
+  --line: #2a2f3a;
+  --text: #e8eaf0;
+  --muted: #8a91a2;
+  --accent: #3d8bfd;
+  --error: #ff6b6b;
+  --sub-size: 1.4em;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font: 15px/1.5 -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+}
+
+header, main { max-width: 1200px; margin: 0 auto; padding: 16px 20px; }
+
+h1 { margin: 0 0 12px; font-size: 22px; }
+
+#form { display: flex; gap: 8px; }
+
+select, input, button {
+  font: inherit;
+  color: var(--text);
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  padding: 9px 12px;
+}
+
+#url { flex: 1; min-width: 0; }
+
+button { cursor: pointer; }
+button:hover { border-color: var(--accent); }
+#load { background: var(--accent); border-color: var(--accent); color: #fff; font-weight: 600; }
+#load:disabled { opacity: .6; cursor: wait; }
+
+#status { min-height: 1.5em; margin: 8px 0 0; color: var(--muted); }
+#status.error { color: var(--error); }
+
+#wrap { position: relative; aspect-ratio: 16 / 9; background: #000; border-radius: 10px; overflow: hidden; }
+#wrap:fullscreen { aspect-ratio: auto; border-radius: 0; }
+video { width: 100%; height: 100%; display: block; }
+video::cue { font-size: var(--sub-size); background: rgba(0, 0, 0, .6); }
+
+#placeholder { position: absolute; inset: 0; display: none; place-items: center; color: var(--muted); }
+#wrap.empty #placeholder { display: grid; }
+#wrap.empty video, #wrap.empty #panel { display: none; }
+
+#panel {
+  position: absolute; top: 12px; right: 12px;
+  display: flex; gap: 6px; align-items: center;
+  padding: 6px 8px; background: rgba(0, 0, 0, .65); border-radius: 8px;
+  opacity: 0; transition: opacity .3s;
+}
+#wrap:hover #panel, #panel:focus-within { opacity: 1; }
+#panel button, #panel select { padding: 5px 9px; font-size: 14px; background: #2a2f3a; border: 0; }
+#panel button:hover { background: #3a4150; }
+#size { min-width: 48px; text-align: center; font-size: 13px; }
+
+#toast {
+  position: absolute; top: 40%; left: 50%; transform: translateX(-50%);
+  padding: 10px 18px; background: rgba(0, 0, 0, .75); border-radius: 8px;
+  font-size: 20px; opacity: 0; transition: opacity .3s; pointer-events: none;
+}
+#toast.show { opacity: 1; }
+
+#meta h2 { margin: 14px 0 2px; font-size: 20px; }
+#info { margin: 0; color: var(--muted); }
+
+#history-box { margin-top: 28px; }
+.row { display: flex; align-items: center; justify-content: space-between; }
+h3 { margin: 0 0 8px; font-size: 16px; }
+.link { background: none; border: 0; color: var(--muted); padding: 0; }
+.link:hover { color: var(--text); }
+
+#history { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; }
+#history li {
+  display: flex; justify-content: space-between; gap: 12px;
+  padding: 10px 12px; background: var(--panel); border: 1px solid var(--line); border-radius: 8px; cursor: pointer;
+}
+#history li:hover { border-color: var(--accent); }
+#history li.active { border-color: var(--accent); }
+#history small { color: var(--muted); white-space: nowrap; }
+#history:empty::after { content: "Zatiaľ nič."; color: var(--muted); }
+
+.keys { margin-top: 24px; color: var(--muted); font-size: 13px; }

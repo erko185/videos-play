@@ -1,0 +1,4 @@
+#!/usr/bin/env bash
+export PATH="/opt/homebrew/bin:/usr/local/bin:/usr/bin:/bin:$PATH"
+message="$("$(cd "$(dirname "$0")/../../.." && pwd)/videos-play" stop 2>&1)"
+osascript -e "display notification \"$message\" with title \"Videos Play\""

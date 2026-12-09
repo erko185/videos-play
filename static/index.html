@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="sk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Videos Play</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <h1>▶ Videos Play</h1>
+  <form id="form">
+    <select id="source" aria-label="Zdroj" required></select>
+    <input id="url" type="url" placeholder="Vlož odkaz na video" required autocomplete="off">
+    <button type="submit" id="load">Načítať</button>
+  </form>
+  <p id="status" role="status"></p>
+</header>
+
+<main>
+  <div id="wrap" class="empty">
+    <video id="video" controls preload="auto"></video>
+    <div id="panel">
+      <select id="quality" title="Kvalita"></select>
+      <select id="subs" title="Titulky"></select>
+      <button data-size="-0.1" title="Menšie titulky (−)">A−</button>
+      <span id="size"></span>
+      <button data-size="0.1" title="Väčšie titulky (+)">A+</button>
+      <button id="fs" title="Celá obrazovka (F)">⛶</button>
+    </div>
+    <div id="toast"></div>
+    <div id="placeholder">Vyber zdroj, vlož odkaz a daj Načítať.</div>
+  </div>
+  <div id="meta">
+    <h2 id="title"></h2>
+    <p id="info"></p>
+  </div>
+
+  <section id="history-box">
+    <div class="row">
+      <h3>Naposledy pozerané</h3>
+      <button id="clear" class="link">Vymazať</button>
+    </div>
+    <ul id="history"></ul>
+  </section>
+
+  <p class="keys">Klávesy: <b>F</b> celá obrazovka · <b>medzerník</b> pauza · <b>← →</b> ±10 s · <b>+ −</b> veľkosť titulkov · <b>C</b> titulky zap/vyp</p>
+</main>
+
+<script src="app.js"></script>
+</body>
+</html>

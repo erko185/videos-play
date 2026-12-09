@@ -1,0 +1,89 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+DIR="$(cd "$(dirname "$(readlink -f "${BASH_SOURCE[0]}")")" && pwd)"
+RUN_DIR="$DIR/.run"
+PID_FILE="$RUN_DIR/server.pid"
+LOG_FILE="$RUN_DIR/server.log"
+PORT="${VIDEOS_PLAY_PORT:-8790}"
+URL="http://127.0.0.1:$PORT"
+
+is_running() {
+  [[ -f "$PID_FILE" ]] && kill -0 "$(cat "$PID_FILE")" 2>/dev/null
+}
+
+wait_ready() {
+  for _ in $(seq 1 20); do
+    curl -fs "$URL/api/health" >/dev/null 2>&1 && return 0
+    sleep 0.25
+  done
+  return 1
+}
+
+start() {
+  if is_running; then
+    echo "Videos Play už beží: $URL (PID $(cat "$PID_FILE"))"
+    return 0
+  fi
+  mkdir -p "$RUN_DIR"
+  cd "$DIR"
+  VIDEOS_PLAY_PORT="$PORT" nohup python3 app.py >>"$LOG_FILE" 2>&1 &
+  echo $! >"$PID_FILE"
+  if wait_ready; then
+    echo "Videos Play spustená: $URL"
+  else
+    echo "Spustenie zlyhalo, posledné riadky logu:" >&2
+    tail -n 15 "$LOG_FILE" >&2
+    rm -f "$PID_FILE"
+    exit 1
+  fi
+}
+
+stop() {
+  if ! is_running; then
+    echo "Videos Play nebeží."
+    rm -f "$PID_FILE"
+    return 0
+  fi
+  kill "$(cat "$PID_FILE")"
+  rm -f "$PID_FILE"
+  echo "Videos Play zastavená."
+}
+
+open_ui() {
+  start
+  local target="$URL"
+  if [[ -n "${1:-}" ]]; then
+    local encoded
+    encoded="$(python3 -c 'import sys, urllib.parse; print(urllib.parse.quote(sys.argv[1], safe=""))' "$1")"
+    target="$URL/?url=$encoded"
+  fi
+  open "$target"
+}
+
+case "${1:-open}" in
+  start) start ;;
+  stop) stop ;;
+  restart) stop; start ;;
+  status)
+    if is_running; then echo "Beží: $URL (PID $(cat "$PID_FILE"))"; else echo "Nebeží."; fi
+    ;;
+  open) open_ui "${2:-}" ;;
+  log) tail -n 50 -f "$LOG_FILE" ;;
+  http*://*) open_ui "$1" ;;
+  *)
+    cat <<EOF
+Použitie: videos-play [príkaz]
+
+  open [odkaz]   spustí appku (ak nebeží) a otvorí ju v prehliadači (predvolené)
+  start          spustí appku na pozadí
+  stop           zastaví appku
+  restart        reštartuje appku
+  status         ukáže, či appka beží
+  log            sleduje log servera
+  <odkaz>        to isté ako: open <odkaz>
+
+Port: VIDEOS_PLAY_PORT (predvolený 8790)
+EOF
+    ;;
+esac
