@@ -9,6 +9,7 @@
   const BASE_SIZE = 1.4;
   let sources = [];
   let current = null;
+  let subIndex = -1;
   let subSize = parseFloat(localStorage.getItem(SIZE_KEY)) || BASE_SIZE;
   let toastTimer;
 
@@ -83,7 +84,6 @@
       track.label = s.label;
       track.srclang = s.lang || 'und';
       track.src = s.url;
-      track.default = s.default;
       track.dataset.index = i;
       video.appendChild(track);
     });
@@ -105,8 +105,16 @@
   }
 
   function selectSubtitle(index) {
-    [...video.textTracks].forEach((t, i) => { t.mode = i === index ? 'showing' : 'disabled'; });
+    subIndex = index;
+    applySubtitle();
     subs.value = String(index);
+  }
+
+  function applySubtitle() {
+    [...video.textTracks].forEach((t, i) => {
+      const mode = i === subIndex ? 'showing' : 'disabled';
+      if (t.mode !== mode) t.mode = mode;
+    });
   }
 
   function applySize(show) {
@@ -184,6 +192,12 @@
     video.addEventListener('loadedmetadata', () => { video.currentTime = t; if (!paused) video.play(); }, { once: true });
   });
   subs.addEventListener('change', () => selectSubtitle(parseInt(subs.value, 10)));
+  video.textTracks.addEventListener('addtrack', applySubtitle);
+  video.textTracks.addEventListener('change', () => {
+    const showing = [...video.textTracks].filter((t) => t.mode === 'showing');
+    const picked = showing.length > 1 ? subIndex : [...video.textTracks].indexOf(showing[0]);
+    if (picked !== subIndex) selectSubtitle(picked); else applySubtitle();
+  });
 
   $('panel').addEventListener('click', (e) => {
     const b = e.target.closest('button');
